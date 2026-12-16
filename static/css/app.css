@@ -1154,7 +1154,7 @@ html { scroll-behavior: smooth; }
   header, .sidebar, .topbar, .btn, .actions, .filters, .filter-card, .pagination, .landing-footer, .landing-hero { display: none !important; }
   body { background: #fff; color: #000; }
   .app-shell { display: block; }
-  main { max-width: none; padding: 0; }
+  main { max-width: none; padding: 0 !important; }
   .card, table, .table-wrap { box-shadow: none; border-color: #ccc; }
   .badge { border: 1px solid #888; color: #000 !important; background: #fff !important; }
 }
@@ -2002,17 +2002,31 @@ body.dark .report-monitoring { background: #2e2615; border-color: #5c4a1a; }
     body { background: #fff !important; color: #000 !important; }
     .detail-tabs { display: none !important; }
     .detail-panel[hidden] { display: block !important; }
+    /* Print the report card exactly like the on-screen preview: same
+       two-column body, seals, three-across signatures and table density.
+       The card is laid out at its 980px design width and zoomed to fit
+       the A4 content area (182mm at 14mm margins = 688px). */
     .report-card {
+        width: 980px;
         max-width: none;
-        border: 0;
-        border-radius: 0;
+        margin: 0 auto;
+        zoom: .7;
+        border: 1px solid #999;
+        border-radius: 14px;
         box-shadow: none;
-        padding: 0;
+        padding: 34px 38px 28px;
         background: #fff !important;
         color: #000 !important;
     }
-    .report-card-head { border-color: #000; }
-    .report-seal { border-color: #000; color: #000; }
+    .report-card-head { grid-template-columns: 64px 1fr 64px; border-color: #000; }
+    .report-seal { display: flex; border-color: #000; color: #000; }
+    .report-student { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .report-card-body { grid-template-columns: 1.75fr 1fr; gap: 28px; }
+    .report-side { border-left: 1px solid #999; border-top: 0; padding-left: 26px; padding-top: 0; }
+    .report-signatures { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .report-table th, .report-table td { padding: 8px 9px; font-size: 12.5px; }
+    .report-table thead th { font-size: 10.5px; letter-spacing: .4px; }
+    .report-table .badge { padding: 3px 8px; font-size: 11px; }
     .report-school h1, .report-card h2, .report-student strong,
     .report-average strong, .report-list dd, .report-signatures strong { color: #000 !important; }
     .report-republic, .report-address, .report-note, .report-generated,
